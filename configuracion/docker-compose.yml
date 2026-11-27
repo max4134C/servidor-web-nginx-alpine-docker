@@ -1,0 +1,16 @@
+# Reconstrucción para reproducción; no fue el método usado en la VM.
+services:
+  principal:
+    image: nginx:alpine
+    container_name: nginx-principal
+    ports:
+      - "8080:80"
+    volumes:
+      - ../sitio/principal:/usr/share/nginx/html:ro
+  respaldo:
+    image: nginx:alpine
+    container_name: nginx-respaldo
+    ports:
+      - "8081:80"
+    volumes:
+      - ../sitio/respaldo:/usr/share/nginx/html:ro
